@@ -64,6 +64,16 @@ prompts itself, when the user has said so. The user then approves only the maste
 **Check where it ran.** A tool can fall back to a local run without an error. After you start a
 cloud session, check that it runs in the cloud before you count on the Mac staying free.
 
+**Before the first cloud session.**
+- Link the vendor's cloud account to the code host first (in Claude Code: `/web-setup`). Without
+  the link, a scheduled cloud task fails with `401 github_token_missing`, and a "remote" subagent
+  runs in a local worktree with no error.
+- A cloud session's network can block hosts. If it cannot download the review gate, allow the
+  release host in the cloud environment's network settings, or run the gate on the Mac.
+- A cloud branch can start from an old base. Checks can pass there and still clash with newer work
+  (for example two database migrations with the same version). Rebase the branch onto the current
+  default branch, then run the gate on it.
+
 ## Step by step: the path of a change
 
 1. **Brief.** The master session adds the ask to the status board. Then it writes a self-contained
@@ -79,6 +89,8 @@ cloud session, check that it runs in the cloud before you count on the Mac stayi
    conflicts, red or running checks and stacked PRs.
 6. **Run the new code.** Pull the checkout that a scheduler or service runs from. Restart runs that
    still use the old code. Run `install.sh` after a harness merge.
+   A merged fix does nothing until that checkout has it. For a project that merges often, add an
+   hcron job that fast-forwards the checkout (`git pull --ff-only`) when no run is active.
 7. **Test where the user is.** For user-facing work, test it on the Mac in a browser. Attach
    screenshots to the PR.
 8. **Close.** Move the item to Done on the status board, with the date. Tell the user in one line.
