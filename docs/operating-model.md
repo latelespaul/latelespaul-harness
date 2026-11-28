@@ -71,8 +71,8 @@ cloud session, check that it runs in the cloud before you count on the Mac stayi
 - A cloud session's network can block hosts. If it cannot download the review gate, allow the
   release host in the cloud environment's network settings, or run the gate on the Mac.
 - A cloud branch can start from an old base. Checks can pass there and still clash with newer work
-  (for example two database migrations with the same version). Run the gate on the branch after it
-  is rebased onto the current default branch.
+  (for example two database migrations with the same version). Rebase the branch onto the current
+  default branch, then run the gate on it.
 
 ## Step by step: the path of a change
 
