@@ -35,20 +35,25 @@ pipeline. It must stay byte-identical to upstream, so harness notes go here inst
    `npm ci` (or `npm install`) in its checkout. This changes no tracked file. A repo can also add the
    install to its test command in `.no-mistakes.yaml`.
 3. **`respond --action fix` needs every finding.** It refuses unless each finding on the gate is in
-   `--findings` or `--ignore`. List all of them.
-4. **A repo with no CI.** The CI step waits for checks that never register. When every earlier step
-   passed and the PR has no conflicts, report the PR as ready. Say in the report that the repo has
-   no CI. Where CI exists, "no checks reported" is never green.
+   `--findings` or `--ignore`. List all of them. One exception: a finding that an earlier round of
+   the same step already decided may be left out to keep that decision. A finding that round chose
+   to fix cannot go in `--ignore`.
+4. **A repo with no CI.** The CI step waits for checks that never register. For a repo with no CI,
+   add `no_ci: true` to `.no-mistakes.yaml` on the default branch. Report the PR as ready only when
+   the pipeline returns `checks-passed`. "No checks reported" alone is never green, because new CI
+   workflows can look the same before they register.
 5. **The pipeline rebases.** It rebases the commit onto the default branch before it pushes. The
-   local branch then points at the old commit. Use the reconcile command that the pipeline prints.
-   If it prints none, move the local branch to the pushed commit. Do not reset it to anything else.
+   local branch then points at the old commit. Run `no-mistakes axi status` and follow
+   `branch_sync.next_action` (usually `no-mistakes axi sync`). Do not reset, rebase or move the
+   branch by hand.
 6. **Every changed file needs a verdict.** A review result must list every changed file in
    `reviewed_paths`, including images such as screenshots. The pipeline treats a file that is not
    listed as unreviewed, not as clean, and asks for another pass.
 7. **The run owns the branch.** When `axi run` says "pipeline head has moved but has not been
    successfully pushed", do not commit to that branch until the run ends.
-8. **A detached HEAD.** `axi run` refuses to start on a detached HEAD. Check out a branch at the
-   pushed commit first, or use the result of the earlier run.
+8. **A detached HEAD.** `axi run` refuses to start on a detached HEAD. Run `no-mistakes axi status`
+   and follow `branch_sync.next_action` (usually `no-mistakes axi sync`), or use the result of the
+   earlier run.
 9. **A run parked after a restart.** When the Mac restarts, the agent that drove a run dies. The run
    then shows `awaiting_agent: parked` and looks frozen. The gate belongs to one checkout, so run
    `axi status` from that checkout. [master-session.md](master-session.md) ("After a restart or a
@@ -66,8 +71,9 @@ pipeline. It must stay byte-identical to upstream, so harness notes go here inst
 **Worked example.** A worker runs `no-mistakes axi run --intent "fix the picker"`. After 8 minutes
 the command exits 1. `axi status` shows the test step failed on `Cannot find package 'js-yaml'`.
 The worker sends `axi respond --action fix --findings <all ids> --instructions "run npm ci, then
-re-run the tests"`. The test step passes. The repo has no CI, so the worker reports "PR #12 ready,
-no CI in this repo". It moves its local branch to the pushed commit.
+re-run the tests"`. The test step passes. The default-branch `.no-mistakes.yaml` declares
+`no_ci: true`, so the pipeline returns `checks-passed` and the worker reports "PR #12 ready". It
+runs `axi status` and then `no-mistakes axi sync`, as `branch_sync.next_action` says.
 
 **Warnings**
 - Never install the CLI from npm: `no-mistakes` on npm is a different package. Use the installer in
