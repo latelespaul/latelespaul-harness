@@ -24,7 +24,8 @@ skill).
 
 **Step by step**
 
-1. Get the user's approval for this kind of account first. Note it in the profile.
+1. Get the user's approval for this kind of account first. Note it in the profile. If the user
+   forbids typing passwords, stop here and follow "When the user forbids typing passwords" below.
 2. Choose the Keychain service name, for example `myproject:site:examplejobs`.
 3. Check that no item with that name exists. Never overwrite an existing item.
 4. Make the password from the system random source and store it through `security -i` on stdin.
@@ -100,6 +101,19 @@ myproject:site:examplejobs". Later sign-ins use step 5 again.
   If a site refuses the password, change the length or the other characters, not that rule.
 - Never pass the password as a command argument, in an environment variable or in a file. Never
   print it to check it. To check an item, run `security find-generic-password` without `-w`.
+
+**When the user forbids typing passwords**
+
+Some users allow no agent, script or bot to type or autofill any password (from the Keychain, the
+environment or the browser). Then the steps above do not apply. Use this order for each site:
+
+1. Sign in or sign up with the user's Google (or other single sign-on) account, when the site offers it.
+2. Reuse a session that is still signed in. Record when a session was last seen and last lost.
+3. Otherwise, park the job as `needs_account` and type nothing. Collect all parked sites in one
+   daily list for the user, grouped by site. Later runs retry them.
+
+A sign-in page that shows on a site with a saved session means the session was lost. Park the job;
+do not type. Never treat a password box as a form question that the agent can answer.
 
 **What to do next**
 
