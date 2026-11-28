@@ -108,13 +108,14 @@ Some users allow no agent, script or bot to type or autofill any password (from 
 environment or the browser). Then the steps above do not apply. Use this order for each site:
 
 1. Sign in or sign up with the user's Google (or other single sign-on) account, when the site offers it.
+   If the sign-on provider asks for its own password or a 2FA code, stop and go to step 3.
 2. Reuse a session that is still signed in. Record when a session was last seen and last lost.
-3. Otherwise, park the job as `needs_account` and type nothing. Collect all parked sites in one
-   daily list for the user, grouped by site. Later runs retry them.
+3. Otherwise, park the job as `needs_account` and type nothing. Put all parked jobs in one daily
+   list for the user, grouped by site. Later runs retry them.
 
-A sign-in page that shows on a site with a saved session means the session was lost. Park the job;
-do not type. Never treat a password box as a form question that the agent can answer.
+A sign-in page that shows on a site with a saved session means the site ended the session. Park the
+job; do not type. Never treat a password box as a form question that the agent can answer.
 
 **What to do next**
 
-After the account works, add the service name to the profile's `secrets.md`.
+After an agent-made account works, add the service name to the profile's `secrets.md`.
