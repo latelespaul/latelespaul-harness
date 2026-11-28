@@ -109,6 +109,7 @@ Skipping the gate needs the user's explicit word.
 - **Firstmate**: an agent that runs a crew of coding agents in their own worktrees (the `firstmate` skill).
 - **Second mate**: a firstmate-like lead for one project.
 - **Review gate**: the no-mistakes pipeline. It reviews, tests and lints a branch before the merge.
+  Its known traps (missing packages, wait timeouts, repos with no CI) are in [review-gate.md](review-gate.md).
 - **Attestation**: the gate's record in the PR body. It names the commit that passed.
 - **Status board**: the one list of everything the user asked for.
 
