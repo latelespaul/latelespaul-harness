@@ -60,6 +60,14 @@ test('with --profile: memory duplicates and skill name clashes', () => {
   assert.deepEqual(kinds, ['duplicate profile/memory/stay-free.md', 'skill-name profile/skills/explain/SKILL.md']);
 });
 
+test("ignores the retro's pointer lines in memories", () => {
+  const h = tree({ 'AGENTS.md': 'The scheduler starts each job at its own time every minute of the day.\n' });
+  const ptr = 'General rule now in the harness: docs/master-session.md "Delegating and recovering" (harness retro).' +
+    ' This memory keeps the user decision and the project specifics.\n';
+  const p = tree({ 'memory/a.md': `---\nname: a\n---\n${ptr}`, 'memory/b.md': `---\nname: b\n---\n${ptr}` });
+  assert.deepEqual(lint('--harness', h, '--profile', p).findings, []);
+});
+
 test('--strict exits 1 only when there are findings', () => {
   const dup = tree({ 'AGENTS.md': `${RULE}\n`, 'docs/a.md': `${RULE}\n` });
   const clean = tree({ 'AGENTS.md': `${RULE}\n` });
