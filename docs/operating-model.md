@@ -141,6 +141,13 @@ Skipping the gate needs the user's explicit word.
 - Never stop a run in the middle of an irreversible step (a submit, a send, a payment). Check its
   result first.
 - One driver per browser. Two workers on one browser break each other's forms.
+- Parallel branches can take the same database migration number. Before you pick one, read the
+  newest migration on the default branch. Delete stale compiled copies of the old file too (for
+  example in `target/classes`).
+- Do not soft-reset onto a local default branch that has moved on. The diff then pulls in unrelated
+  changes and reverts. Rebase onto the base commit that the branch started from.
+- macOS has no `timeout` command. To bound a step, run it in the background and check it, or use
+  the time limit of the tool that starts it.
 
 **Next.** Set up the parts you use. [master-session.md](master-session.md) has priorities and alerts.
 The `firstmate` skill has delegation. The cron module has schedules. [retro.md](retro.md) has the
