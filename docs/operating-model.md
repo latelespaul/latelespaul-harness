@@ -85,12 +85,15 @@ cloud session, check that it runs in the cloud before you count on the Mac stayi
 4. **Gate.** The branch goes through the review gate (no-mistakes): review, tests, docs, lint and
    continuous integration (CI).
    A PR has passed when the gate's attestation in the PR body names the PR's current head commit.
+   Green GitHub checks alone do not prove that the gate ran.
 5. **Merge.** Whoever the user allowed merges it (`scripts/pr-merge.sh`). That script refuses drafts,
    conflicts, red or running checks and stacked PRs.
 6. **Run the new code.** Pull the checkout that a scheduler or service runs from. Restart runs that
    still use the old code. Run `install.sh` after a harness merge.
    A merged fix does nothing until that checkout has it. For a project that merges often, add an
    hcron job that fast-forwards the checkout (`git pull --ff-only`) when no run is active.
+   A merge does not update a live site. Its deploy job must run, and a build on a busy machine can
+   need a longer time limit.
 7. **Test where the user is.** For user-facing work, test it on the Mac in a browser. Attach
    screenshots to the PR.
 8. **Close.** Move the item to Done on the status board, with the date. Tell the user in one line.

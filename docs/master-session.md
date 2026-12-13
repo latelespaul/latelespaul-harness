@@ -122,6 +122,10 @@ These rules keep work moving without the user. Each one came from a real stall.
   means, report format. Tell the user in one line what you handed off.
 - Add each delegated ask to the status board at once. When the worker reports "done", check that
   its result closes the item that the user asked for.
+- For code, "done" means a PR that passed the review gate, not a commit. Workers often stop after
+  the commit. Put "run the gate through push and PR" in every code brief.
+- Before you ask the user to merge or approve a PR, check its current state
+  (`gh pr view <n> --json state,mergedAt,isDraft`). A PR can already be merged or closed.
 
 **Clear your own blockers**
 - When your own system blocks the plan, clear it at once. Examples are a run that holds a lock, a
