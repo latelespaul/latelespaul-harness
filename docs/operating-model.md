@@ -145,7 +145,8 @@ Skipping the gate needs the user's explicit word.
   newest migration on the default branch. Delete stale compiled copies of the old file too (for
   example in `target/classes`).
 - Do not soft-reset onto a local default branch that has moved on. The diff then pulls in unrelated
-  changes and reverts. Rebase onto the base commit that the branch started from.
+  changes and reverts. Soft-reset onto the merge base (`git merge-base HEAD <default>`) instead. To
+  pick up new default-branch commits, rebase onto the default branch first.
 - macOS has no `timeout` command. To bound a step, run it in the background and check it, or use
   the time limit of the tool that starts it.
 
