@@ -71,9 +71,10 @@ pipeline. It must stay byte-identical to upstream, so harness notes go here inst
     add it again after the run. Check the PR state first: the PR can merge while you edit its body.
 14. **Fix info findings in the same run.** Info findings do not stop the gate, and a finished run
     takes no more fixes. Add them to a fix round before the run ends.
-15. **A skipped check is not a pass.** A script can print "skipped" and still exit 0, for example
-    when the data it needs is missing. Read the printed result. The pipeline checkout can lack
-    untracked data folders, so run data checks in the branch checkout and put the result in the PR.
+15. **A skipped check is not a pass.** A script can print "skipped" and still exit 0. This happens,
+    for example, when the data it needs is missing. Read the printed result. The pipeline checkout
+    can lack untracked data folders. Run data checks in the branch checkout and put the result in
+    the PR.
 16. **A fork PR has the wrong base.** Compare a fork's PR with the upstream branch that it came
     from. The fork's own default branch can be behind and makes the diff too large.
 
