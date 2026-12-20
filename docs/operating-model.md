@@ -142,8 +142,9 @@ Skipping the gate needs the user's explicit word.
   result first.
 - One driver per browser. Two workers on one browser break each other's forms.
 - Parallel branches can take the same database migration number. Before you pick one, read the
-  newest migration on the default branch. Delete stale compiled copies of the old file too (for
-  example in `target/classes`).
+  newest migration on the default branch and in open PRs. Recheck it before merge. If it collides,
+  renumber the file and delete stale compiled copies of the old name (for example in
+  `target/classes`).
 - Do not soft-reset onto a local default branch that has moved on. The diff then pulls in unrelated
   changes and reverts. Soft-reset onto the merge base (`git merge-base HEAD <default>`) instead. To
   pick up new default-branch commits, rebase onto the default branch first.
