@@ -227,3 +227,6 @@ The Telegram watchdog and the morning brief send on their own and are not affect
   is far over its usual time, check `ps -o stat` and send `SIGCONT` before `SIGTERM`.
 - Don't restart a run in the middle of a step that cannot be repeated (a submit or a send). Check
   its result first.
+- A background agent that a session end cut off shows as "stopped", with no completion record. Do
+  not assume that its work landed or failed. Read its output file and check the real state (the PR,
+  the branch, the deploy). Then finish the work or start it again.
