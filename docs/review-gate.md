@@ -63,8 +63,10 @@ pipeline. It must stay byte-identical to upstream, so harness notes go here inst
     alone, record it as a load flake in the PR, not as a pass.
 11. **CI is off for one run.** When the repo has GitHub Actions turned off and no `no_ci: true`, use
     `no-mistakes axi run --skip ci`. The outcome then covers only the local steps. Say so in the PR.
-12. **The PR base changed during a run.** The PR step refuses to retarget a PR. Abort the run and
-    start a new one against the new base.
+12. **The PR base changed during a run.** The PR step refuses to retarget a PR. First run
+    `no-mistakes axi status` and follow `branch_sync.next_action` (usually `no-mistakes axi sync`),
+    so that the gate-fix commits come to the local branch (trap 5). Then abort the run and start a
+    new one against the new base.
 13. **The pipeline rewrites the PR description.** Save any text that must stay before the run, and
     add it again after the run. Check the PR state first: the PR can merge while you edit its body.
 14. **Fix info findings in the same run.** Info findings do not stop the gate, and a finished run
