@@ -49,6 +49,11 @@ what they fix reaches you on the next sync. Agents follow this file too (AGENTS.
   ones need `brew install lua@5.4` and skip without it; macOS-only ones skip on other systems, so
   only a Mac runs them all). Tests use fakes and a throwaway HOME, never
   this Mac's Hammerspoon, launchd or profile.
+- **Tests that prove something.** A test checks behaviour against an independent expected result,
+  and it fails on the old code. A test that only greps the source text proves nothing. For a race,
+  don't release the work at once, or the test passes on the old code too: hold it until the second
+  caller reaches the point under test (an event or a promise the test controls). A test that starts
+  a child process stops it in `t.after`. A child left running can keep `node --test` from ending.
 - **Documents itself.** Update the README, SETUP.md or the module's docs in the same PR.
 - **Matches the style.** Same zsh idioms, comment density and wording as the code around it.
 
