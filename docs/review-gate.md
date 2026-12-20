@@ -61,6 +61,19 @@ pipeline. It must stay byte-identical to upstream, so harness notes go here inst
 10. **Tests that fail only under load.** Timing tests (ports, brokers, schedulers) can fail when the
     machine is busy, and a different set fails on each run. Run the failing file alone. If it passes
     alone, record it as a load flake in the PR, not as a pass.
+11. **CI is off for one run.** When the repo has GitHub Actions turned off and no `no_ci: true`, use
+    `no-mistakes axi run --skip ci`. The outcome then covers only the local steps. Say so in the PR.
+12. **The PR base changed during a run.** The PR step refuses to retarget a PR. Abort the run and
+    start a new one against the new base.
+13. **The pipeline rewrites the PR description.** Save any text that must stay before the run, and
+    add it again after the run. Check the PR state first: the PR can merge while you edit its body.
+14. **Fix info findings in the same run.** Info findings do not stop the gate, and a finished run
+    takes no more fixes. Add them to a fix round before the run ends.
+15. **A skipped check is not a pass.** A script can print "skipped" and still exit 0, for example
+    when the data it needs is missing. Read the printed result. The pipeline checkout can lack
+    untracked data folders, so run data checks in the branch checkout and put the result in the PR.
+16. **A fork PR has the wrong base.** Compare a fork's PR with the upstream branch that it came
+    from. The fork's own default branch can be behind and makes the diff too large.
 
 **Terms**
 - **Pipeline checkout**: the separate copy of the repo where the pipeline runs its steps.
