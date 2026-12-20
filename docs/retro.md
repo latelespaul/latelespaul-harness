@@ -47,7 +47,8 @@ material only grows, and general rules stay hidden in one user's memory. The ret
   a rule and its negation (`conflict`), and skills with the same name or description. It checks
   `AGENTS.md`, `CONTRIBUTING.md`, `docs/`, `commands/`, the harness's own skills and, with `--profile`,
   the profile's `ABOUT.md`, memories and skills. The lint skips skills copied from elsewhere (with
-  `UPSTREAM.md`). It is a hint: the retro session decides which findings are real.
+  `UPSTREAM.md`) and the retro's own pointer lines in memories ("General rule now in the harness:
+  ...", "This memory keeps ..."). It is a hint: the retro session decides which findings are real.
 
 **Set it up.** Add the job from the harness folder, so `$PWD` expands to the full path:
 ```sh

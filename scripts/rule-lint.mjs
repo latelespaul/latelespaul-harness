@@ -27,6 +27,9 @@ const STOP = new Set(('a an and are as at be been but by can do does for from ha
   'same such use used using run runs get gets make makes own new first one two see').split(' '));
 // Polarity: "never X" against "X" is a possible conflict. "not only" and "never only" don't negate.
 const NEG = /\b(never|not|don't|doesn't|cannot|can't|mustn't)\b(?!\s+only\b)/i;
+// The retro's own pointer lines in memories ("General rule now in the harness: ...", "This memory
+// keeps ...") repeat by design, so they are not rules.
+const POINTER = /^(General rule now in the harness\b|This memory keeps\b)/i;
 
 const md = dir => existsSync(dir) ? readdirSync(dir).filter(f => f.endsWith('.md')).map(f => join(dir, f)) : [];
 const skills = dir => existsSync(dir) ? readdirSync(dir)
@@ -57,7 +60,7 @@ function sentences(file) {
     const line = raw.replace(/^\s*([-*]|\d+\.)\s+/, '').replace(/\*\*/g, '');
     for (const text of line.split(/(?<=[.!?])\s+(?=[A-Z`"(])/)) {
       const set = new Set(words(text));
-      if (set.size >= 6) out.push({ file, line: i + 1, text: text.trim(), set });
+      if (set.size >= 6 && !POINTER.test(text.trim())) out.push({ file, line: i + 1, text: text.trim(), set });
     }
   });
   return out;
