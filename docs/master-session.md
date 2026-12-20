@@ -125,9 +125,9 @@ These rules keep work moving without the user. Each one came from a real stall.
 - For code, "done" means a PR that passed the review gate, not a commit. Workers often stop after
   the commit. Put "run the gate through push and PR" in every code brief.
 - Before you ask the user to merge or approve a PR, check its current state and head
-  (`gh pr view <n> --json state,mergedAt,isDraft,headRefOid,body`). A PR can already be merged
-  or closed. Ask only when the gate's attestation in the PR body names `headRefOid`. The gate
-  did not check a commit that a worker pushed after it ran
+  (`gh pr view <n> --json state,mergedAt,isDraft,headRefOid,body`). Someone may already have
+  merged or closed it. Ask only when the gate's attestation in the PR body names `headRefOid`.
+  The gate did not check a commit that a worker pushed after it ran
   (see [operating-model.md](operating-model.md), step 4).
 
 **Clear your own blockers**
